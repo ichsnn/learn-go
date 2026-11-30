@@ -192,4 +192,35 @@ func main() {
 		fmt.Println("Pilih dulu kategori!")
 	}
 
+	// switch-case dengan style if-else
+
+	var point = 6
+
+	switch {
+	case point == 8:
+		fmt.Println("perfect")
+	case (point < 8) && (point > 3):
+		fmt.Println("awesome")
+	default:
+		{ // kurung kurawal option bisa di case dan default
+			fmt.Println("not bad")
+			fmt.Println("you need to learn more")
+		}
+	}
+
+	switch {
+	case point == 8:
+		fmt.Println("perfect")
+	case (point < 8) && (point > 3):
+		fmt.Println("awesome")
+		fallthrough // Membuat case selanjutnya dicek lagi
+	case point < 5:
+		fmt.Println("you need to learn more")
+	default:
+		{
+			fmt.Println("not bad")
+			fmt.Println("you need to learn more")
+		}
+	}
+
 }
