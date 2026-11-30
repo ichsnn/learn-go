@@ -155,4 +155,29 @@ func main() {
 	// fungsi built in
 	fmt.Println(min(5, 1, 3)) // 1
 	fmt.Println(max(5, 1, 3)) // 5
+
+	// Seleksi kondisi
+	var nilai = 80
+
+	if nilai >= 90 {
+		fmt.Println("Sangat Baik")
+	} else if nilai >= 80 {
+		fmt.Println("Baik")
+	} else if nilai >= 70 {
+		fmt.Println("Cukup")
+	} else {
+		fmt.Println("Coba lagi")
+	}
+
+	// temporary variable in seleksi kondisi
+	if ipk := float32(nilai) / 25; ipk >= 3.5 {
+		println("Cumlaude")
+	} else if ipk >= 3 {
+		fmt.Printf("IPK %d, Predikat Sangat Memuaskan\n", ipk)
+	} else if ipk >= 2.5 {
+		println("Memuaskan")
+	} else {
+		println("Gak lulus harusnya")
+	}
+
 }
