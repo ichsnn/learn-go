@@ -173,11 +173,11 @@ func main() {
 	if ipk := float32(nilai) / 25; ipk >= 3.5 {
 		println("Cumlaude")
 	} else if ipk >= 3 {
-		fmt.Printf("IPK %d, Predikat Sangat Memuaskan\n", ipk)
+		fmt.Printf("IPK %f, Predikat Sangat Memuaskan\n", ipk)
 	} else if ipk >= 2.5 {
-		println("Memuaskan")
+		fmt.Printf("IPK %f, Predikat Bagus\n", ipk)
 	} else {
-		println("Gak lulus harusnya")
+		fmt.Printf("IPK %f, Predikat Cukup Bagus\n", ipk)
 	}
 
 }
