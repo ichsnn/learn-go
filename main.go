@@ -1,0 +1,158 @@
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello World")
+
+	fmt.Println("Hello", "How", "Are", "You", "I", "am", "Fine")
+
+	// This is how to write comment with Golang
+
+	/*
+		This is how to write multi line comment with Golang
+	*/
+
+	// Declare and initialization
+	var greetings string = "Good Morning"
+	var firstName string = "David"
+	lastName := "Beckham"
+
+	fmt.Printf("Hello, %s %s %s!\n", greetings, firstName, lastName)
+
+	// Reasign
+
+	greetings = "Good Afternoon"
+	firstName = "Jonathan"
+	lastName = "David"
+
+	fmt.Printf("Hello, %s %s %s!\n", greetings, firstName, lastName)
+
+	// Multi declare variable
+	var satu, dua, tiga string
+	satu, dua, tiga = "satu", "dua", "tiga"
+
+	fmt.Printf("%s %s %s\n", satu, dua, tiga)
+
+	var empat, lima, enam string = "empat", "lima", "enam"
+	fmt.Printf("%s %s %s\n", empat, lima, enam)
+
+	tujuh, delapan, sembilan := "tujuh", "delapan", "sembilan"
+	fmt.Printf("%s %s %s\n", tujuh, delapan, sembilan)
+
+	// Blank variable for unused variable
+	_ = "Budi"
+	var _ = "Ini Budi"
+	name, _ := "john", "wick"
+
+	fmt.Println(name)
+
+	// declared with "new" keyword to create pointer variable
+
+	named := new(string) // cannot printed with print format
+
+	fmt.Println(named)  // hex string
+	fmt.Println(*named) // empty string
+
+	// Simultaneous Assignment
+	x, y := 10, 20
+	println(x, y)
+
+	x, y = y, x
+	println(x, y)
+
+	// Data Type
+	var positiveNumber uint8 = 89
+	var negativeNumber = -1234567890
+
+	fmt.Printf("bilangan positif: %d\n", positiveNumber)
+	fmt.Printf("bilangan negatif: %d\n", negativeNumber)
+
+	var decimalNumber = 3.14 // float64 default
+
+	fmt.Printf("bilangan desimal: %f\n", decimalNumber)   // 3.140000
+	fmt.Printf("bilangan desimal: %.2f\n", decimalNumber) // 3.14
+
+	var isExist bool = false
+	fmt.Printf("Apakah ada? %t\n", isExist)
+
+	var message string = "Halo"
+	fmt.Printf("message: %s\n", message)
+
+	// nil & zero value
+	// nil is not data type. variable with value nil not have value
+	// nil != zero value
+	// zero value is default value
+	// zero value from string is "" (empty string)
+	// zero value from bool is false
+	// zero value from non-decimal is 0
+	// zero value from decimal numeric is 0.0
+
+	// nil cannot assign to zero value above
+	// nil can assign to pointer, func, slice, map, channel, empty interface or any (interface{})
+
+	fmt.Println()
+
+	// Constant
+	const userId string = "abcdefghij"
+	const phi = "3.14"
+
+	fmt.Print("userId: ", userId, "\n")
+	fmt.Print("phu: ", phi, "\n")
+
+	// multi const
+	const (
+		square         = "kotak"
+		isTody   bool  = true
+		numeric  uint8 = 1
+		floatNum       = 2.2
+	)
+	fmt.Println(square, isTody, numeric, floatNum)
+
+	const (
+		a = "a"
+		b
+	)
+	fmt.Println(a, b)
+
+	const (
+		sekarang = "Kamis"
+		today
+		isFriday = false
+	)
+	fmt.Println(sekarang, today, isFriday)
+
+	const one, two = 1, 2
+	const three, four string = "three", "four"
+
+	fmt.Println(one, two)
+	fmt.Println(three, four)
+
+	// Aritmatika
+	var value = (((2+6)%3)*4 - 2) / 3
+	fmt.Println(value) // 2
+
+	// Operator Perbandingan
+	var isEqual = value == 2
+	fmt.Printf("value = %d, 2 = value? %t\n", value, isEqual) // true
+
+	// Operator Logika
+	var left = true
+	var right = false
+
+	var leftAndRight = left && right
+	fmt.Println(leftAndRight) // false
+
+	var leftOrRight = left || right
+	fmt.Println(leftOrRight) // true
+
+	var notLeft = !left
+	fmt.Println(notLeft)
+
+	var notRight = !right
+	fmt.Println(notRight) // true
+
+	// fungsi built in
+	fmt.Println(min(5, 1, 3)) // 1
+	fmt.Println(max(5, 1, 3)) // 5
+}
