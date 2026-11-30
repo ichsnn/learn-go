@@ -302,4 +302,33 @@ outerLoop:
 			fmt.Printf("matrik [%d][%d]\n", i, j)
 		}
 	}
+
+	repeat := func(n int) func(yield func() bool) {
+		return func(yield func() bool) {
+			for i := 0; i < n; i++ {
+				if !yield() {
+					return
+				}
+			}
+		}
+	}
+
+	count := 0
+	for range repeat(5) {
+		count++
+		fmt.Println("iterasi ke", count)
+	}
+
+	counter := func(n int) func(yield func(int) bool) {
+		return func(yield func(int) bool) {
+			for i := 1; i <= n; i++ {
+				if !yield(i) {
+					return
+				}
+			}
+		}
+	}
+	for v := range counter(5) {
+		fmt.Println(v)
+	}
 }
