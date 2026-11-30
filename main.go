@@ -180,4 +180,16 @@ func main() {
 		fmt.Printf("IPK %f, Predikat Cukup Bagus\n", ipk)
 	}
 
+	// switch - case
+	var kategori = "elektronik"
+
+	switch kategori {
+	case "elektronik":
+		fmt.Println("Handphone, TV, Kulkas")
+	case "kecantikan":
+		fmt.Println("Skincare, Body Lotion, Bedak, Parfum")
+	default:
+		fmt.Println("Pilih dulu kategori!")
+	}
+
 }
