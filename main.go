@@ -223,4 +223,25 @@ func main() {
 		}
 	}
 
+	// perulangan
+	for i := 0; i < 5; i++ {
+		fmt.Printf("Angka ke %d\n", i)
+	}
+
+	var i = 0
+	for i < 5 {
+		fmt.Printf("Angka ke %d\n", i)
+		i++
+	}
+
+	i = 0
+
+	for {
+		fmt.Printf("Angka ke %d\n", i)
+		i++
+		if i == 5 {
+			break
+		}
+	}
+
 }
