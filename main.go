@@ -244,4 +244,62 @@ func main() {
 		}
 	}
 
+	var xs = "123" // string
+	for i, v := range xs {
+		fmt.Println("Index = ", i, "value = ", v)
+	}
+
+	var ys = [5]int{10, 20, 30, 40, 50}
+	for _, v := range ys {
+		fmt.Println("Value : ", v)
+	}
+
+	var zs = ys[0:2] // slice
+	for _, v := range zs {
+		fmt.Println("Value : ", v)
+	}
+
+	var kvs = map[byte]int{'a': 0, 'b': 1, 'c': 2} // map
+	for k, v := range kvs {
+		fmt.Println("Key : ", k, ", Value : ", v)
+	}
+
+	for i := range kvs {
+		fmt.Println("Done", kvs[i])
+	}
+
+	for i := range 5 {
+		fmt.Println(i)
+	}
+
+	// Penggunaan break dan continue
+	for z := 1; 1 <= 10; z++ {
+		if z%2 == 1 {
+			continue
+		}
+
+		if z > 8 {
+			break
+		}
+		fmt.Println("Angka ", z)
+	}
+
+	// nested loop
+	for x := 0; x < 5; x++ {
+		for y := x; y < 5; y++ {
+			fmt.Printf("%d%d ", x, y)
+		}
+		fmt.Println()
+	}
+
+	// pemanfaatan label dalam nested loop
+outerLoop:
+	for i := range 5 {
+		for j := range 5 {
+			if i == 3 {
+				break outerLoop // will stop all if i == 3, if without label only skip i == 3
+			}
+			fmt.Printf("matrik [%d][%d]\n", i, j)
+		}
+	}
 }
