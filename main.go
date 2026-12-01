@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
 	fmt.Println("Hello World")
@@ -354,4 +356,57 @@ outerLoop:
 		fmt.Println(v)
 	}
 	// output: 1 2 3
+
+	// Array
+	var names [4]string
+	names[0] = "Budi"
+	names[1] = "Andi"
+	names[2] = "Rudi"
+	names[3] = "Randi"
+	// names[4] = "Kardi" this is error because out of length from array
+
+	for i := range len(names) {
+		fmt.Println(names[i])
+	}
+	fmt.Println(len(names))
+
+	// horizontal
+	var buahBuahan [4]string
+	fmt.Println(buahBuahan) // zero value / default value "[]" empty array
+	fmt.Println(len(buahBuahan))
+	buahBuahan = [4]string{"Apel", "Strawberry", "Mangga", "Nanas"}
+
+	buahBuahan = [4]string{
+		"Apel",
+		"Nanas",
+		"Anggur",
+		"Sirsak",
+	}
+
+	fmt.Println(buahBuahan)
+
+	var numbers = [...]int{2, 3, 2, 4, 3} // sama aja dengan []int{2, 3, 2, 4, 3} tapi []int{} adalah slice (array dynamis)
+	fmt.Println("Data array \t", numbers)
+	fmt.Println("Jumlah elemen \t", len(numbers))
+
+	// Array multidimensi
+	var numbers1 = [2][3]int{{3, 2, 3}, {3, 4, 5}}
+	var numbers2 = [2][3]int{{3, 2, 3}, {3, 4, 5}}
+
+	fmt.Println("numbers1", numbers1)
+	fmt.Println("numbers2", numbers2)
+
+	var daftarBuah = [4]string{"apple", "grape", "banana", "melon"}
+
+	for i := 0; i < len(daftarBuah); i++ {
+		fmt.Printf("elemen %d : %s\n", i, daftarBuah[i])
+	}
+
+	for i, buah := range daftarBuah {
+		fmt.Printf("elemen %d : %s\n", i, buah)
+	}
+
+	for _, buah := range daftarBuah {
+		fmt.Printf("Buah : %s\n", buah)
+	}
 }
