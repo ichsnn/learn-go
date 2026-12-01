@@ -331,4 +331,27 @@ outerLoop:
 	for v := range counter(5) {
 		fmt.Println(v)
 	}
+
+	enumerate := func(items []string) func(yield func(int, string) bool) {
+		return func(yield func(int, string) bool) {
+			for i, v := range items {
+				if !yield(i, v) {
+					return
+				}
+			}
+		}
+	}
+
+	fruits := []string{"Apel", "Mangga", "Pisang"}
+	for i, v := range enumerate(fruits) {
+		fmt.Println(i, v)
+	}
+
+	for v := range counter(10) {
+		if v == 3 {
+			break
+		}
+		fmt.Println(v)
+	}
+	// output: 1 2 3
 }
